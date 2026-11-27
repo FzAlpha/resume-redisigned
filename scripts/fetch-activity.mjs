@@ -33,7 +33,10 @@ async function github() {
 }
 
 async function leetcode() {
-  const query = `query($u: String!) { matchedUser(username: $u) { submitStatsGlobal { acSubmissionNum { difficulty count } } } }`;
+  const query = `query($u: String!) { matchedUser(username: $u) {
+    submitStatsGlobal { acSubmissionNum { difficulty count } }
+    userCalendar { submissionCalendar totalActiveDays streak }
+  } }`;
   const data = await getJson('https://leetcode.com/graphql', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Referer: 'https://leetcode.com' },
@@ -42,7 +45,31 @@ async function leetcode() {
   const counts = Object.fromEntries(
     data.data.matchedUser.submitStatsGlobal.acSubmissionNum.map(({ difficulty, count }) => [difficulty.toLowerCase(), count]),
   );
-  return { user: LEETCODE_USER, solved: counts.all, easy: counts.easy, medium: counts.medium, hard: counts.hard };
+  const cal = data.data.matchedUser.userCalendar;
+  return {
+    user: LEETCODE_USER,
+    solved: counts.all,
+    easy: counts.easy,
+    medium: counts.medium,
+    hard: counts.hard,
+    activeDays: cal.totalActiveDays,
+    streak: cal.streak,
+    days: lastYear(JSON.parse(cal.submissionCalendar)),
+  };
+}
+
+/** LeetCode's calendar ({ unixSecondsAtUtcMidnight: submissions }) as the last 365 days, levelled 0–4 like GitHub's. */
+function lastYear(calendar) {
+  const byDate = new Map(Object.entries(calendar).map(([ts, n]) => [new Date(Number(ts) * 1000).toISOString().slice(0, 10), n]));
+  const today = new Date();
+  today.setUTCHours(0, 0, 0, 0);
+  const days = [];
+  for (let i = 364; i >= 0; i--) {
+    const date = new Date(today.getTime() - i * 86_400_000).toISOString().slice(0, 10);
+    days.push({ date, count: byDate.get(date) ?? 0 });
+  }
+  const max = Math.max(1, ...days.map((d) => d.count));
+  return days.map((d) => ({ ...d, level: d.count === 0 ? 0 : Math.min(4, Math.ceil((d.count / max) * 4)) }));
 }
 
 const [gh, lc] = await Promise.allSettled([github(), leetcode()]);

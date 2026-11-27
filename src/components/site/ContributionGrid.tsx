@@ -11,10 +11,20 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', y
 const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'short' });
 
 /**
- * GitHub-style contribution heatmap in the manner of Tremor's Tracker: one block per day,
+ * GitHub-style activity heatmap (GitHub contributions or LeetCode submissions) in the manner of Tremor's Tracker: one block per day,
  * weeks as columns. Hover/focus a day to read it. On narrow screens the most recent weeks win.
  */
-export function ContributionGrid({ days }: { days: Day[] }) {
+export function ContributionGrid({
+  days,
+  source = 'GitHub',
+  unit = 'contribution',
+}: {
+  days: Day[];
+  /** Whose calendar this is, for the screen-reader summary. */
+  source?: string;
+  /** Singular noun for one day's count ("contribution", "submission"). */
+  unit?: string;
+}) {
   const [hover, setHover] = useState<Day | null>(null);
 
   const weeks = useMemo(() => {
@@ -32,7 +42,7 @@ export function ContributionGrid({ days }: { days: Day[] }) {
   return (
     <div>
       <div className="flex justify-end overflow-hidden">
-        <div className="flex gap-[3px]" role="img" aria-label={`${total} GitHub contributions in the last year; busiest day ${best.count} on ${fmt.format(new Date(best.date))}`}>
+        <div className="flex gap-[3px]" role="img" aria-label={`${total} ${source} ${unit}s in the last year; busiest day ${best.count} on ${fmt.format(new Date(best.date))}`}>
           {weeks.map((week, wi) => {
             const first = week.find(Boolean);
             const showMonth = first && new Date(first.date).getUTCDate() <= 7;
@@ -65,7 +75,7 @@ export function ContributionGrid({ days }: { days: Day[] }) {
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted-foreground">
         <span aria-live="polite" className="tabular-nums">
           {hover
-            ? `${hover.count} contribution${hover.count === 1 ? '' : 's'} · ${fmt.format(new Date(hover.date))}`
+            ? `${hover.count} ${unit}${hover.count === 1 ? '' : 's'} · ${fmt.format(new Date(hover.date))}`
             : `Busiest day: ${best.count} on ${fmt.format(new Date(best.date))}`}
         </span>
         <span className="flex items-center gap-1.5" aria-hidden>
