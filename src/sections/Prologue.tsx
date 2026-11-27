@@ -42,8 +42,7 @@ export function Prologue() {
   return (
     <section ref={root} data-journey="lichen" aria-label="Prologue" className="relative flex min-h-svh flex-col justify-center overflow-hidden py-24">
       <div className="container-x">
-        <p className="text-label text-muted-foreground">(00) — Prologue</p>
-        <p data-prologue-text className="text-h1 mt-8 max-w-[22ch] text-pretty">
+        <p data-prologue-text className="text-h1 max-w-[22ch] text-pretty">
           {words.map((w, i) => (
             <span key={i}>
               <span data-word className={`inline-block ${EMPHASIS.has(w) ? 'serif' : ''}`}>

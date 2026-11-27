@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { ArrowDown } from 'lucide-react';
 
 import { HeroField } from '@/components/interaction/HeroField';
 import { TechTagline } from '@/components/interaction/TechTagline';
@@ -8,7 +7,6 @@ import { quips } from '@/content/quips';
 import { useLocalTime } from '@/lib/hooks';
 import { introDone } from '@/lib/intro';
 import { ease, gsap, motionEnabled } from '@/lib/motion';
-import { scrollToId } from '@/lib/scroll';
 
 export function Hero() {
   const time = useLocalTime();
@@ -83,18 +81,6 @@ export function Hero() {
           </div>
         ))}
       </dl>
-
-      <a
-        href="#about"
-        data-hero-fade
-        onClick={(e) => {
-          e.preventDefault();
-          scrollToId('about');
-        }}
-        className="mt-10 -my-3 inline-flex items-center gap-2 self-start py-3 text-label text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ArrowDown className="size-3.5" /> Scroll
-      </a>
     </section>
   );
 }
