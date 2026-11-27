@@ -44,14 +44,34 @@
       (function () {
         // Motion on unless the visitor prefers reduced motion. Content starts hidden for
         // reveal animations; if the app hasn't booted within 4s, show everything anyway.
+        var html = document.documentElement;
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.documentElement.classList.add('js-anim');
+          html.classList.add('js-anim');
+          // First visit to the home page: paint the loader's dark field before any JS or CSS arrives, so the
+          // page never flashes in before the loader (mirrors shouldPlayIntro in src/lib/intro.ts).
+          var intro = location.search.indexOf('intro') !== -1;
+          try {
+            intro = intro || !sessionStorage.getItem('intro-seen');
+          } catch (e) {
+            intro = true;
+          }
+          if (location.pathname === '/' && intro) html.classList.add('pre-boot');
           setTimeout(function () {
-            if (!window.__motionReady) document.documentElement.classList.remove('js-anim');
+            if (!window.__motionReady) html.classList.remove('js-anim', 'pre-boot');
           }, 4000);
         }
       })();
     </script>
+    <style>
+      html.pre-boot,
+      html.pre-boot body {
+        background: #0e151d;
+        overflow: hidden;
+      }
+      html.pre-boot #root > * {
+        visibility: hidden;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

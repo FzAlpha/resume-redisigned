@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowDown } from 'lucide-react';
 
-import { GlassLens } from '@/components/interaction/GlassLens';
 import { HeroField } from '@/components/interaction/HeroField';
 import { TechTagline } from '@/components/interaction/TechTagline';
 import { profile } from '@/content/profile';
@@ -57,7 +56,6 @@ export function Hero() {
       className="container-x relative flex min-h-svh flex-col justify-end pt-28 pb-[clamp(1.5rem,4vw,3rem)]"
     >
       <HeroField className="-z-10" />
-      <GlassLens className="top-[38%] right-[12%]" />
       <p data-hero-fade className="font-mono text-xs text-muted-foreground">
         <span className="text-signal">●</span> {quips.hero}
       </p>

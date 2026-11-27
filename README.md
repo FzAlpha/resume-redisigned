@@ -42,7 +42,7 @@ src/
   components/ui/           shadcn/ui primitives (hand-copied, styled to DESIGN.md)
   components/site/         Nav, Footer, CV sheet, ⌘K palette, mobile menu, contribution grid…
   components/motion/       Lenis, preloader, route curtain, scroll progress, page-animation hook
-  components/interaction/  cursor, magnetic, marquee, tilt cover, work showcase, glass lens, hero background wrapper, Lottie tick
+  components/interaction/  cursor, magnetic, marquee, tilt cover, work showcase, hero background wrapper, Lottie tick
   lib/                     motion tokens, scroll helpers, animation engine, colour journey, contexts
 scripts/                   fetch-activity.mjs, og-image.mjs
 ```
@@ -90,6 +90,12 @@ Section-level effects: pinned horizontal scroll (`sections/Disciplines.tsx`), st
 hero exit (`sections/Hero.tsx`). Everything is skipped under `prefers-reduced-motion` — if you see no motion at all,
 check Windows Settings → Accessibility → Visual effects → **Animation effects** (off = reduced motion).
 Add `?intro` to the URL to replay the preloader.
+
+The preloader (`components/motion/Preloader.tsx`, first visit per session, home page only) tracks real loading — fonts,
+the four project covers and the page's `load` event — held to at least 1.8 s and cut off at 5 s. The name rises letter
+by letter, a lichen → lavender → fog bar fills under it, and at 100 the bar stretches into a seam and the screen splits
+open onto the hero. An inline script in `index.html` paints the dark field (`html.pre-boot`) before any JS loads, so
+the page never flashes first; keep its check in step with `shouldPlayIntro` in `lib/intro.ts`.
 
 ### Page transitions
 
