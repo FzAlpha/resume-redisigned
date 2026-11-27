@@ -12,7 +12,7 @@ export const profile = {
   summary:
     'Computer Science Engineering student focused on low-level systems, C++, Linux architecture and high-performance software.',
   statement:
-    'I learn how operating systems work under the hood by building the parts most people never see — shells, process managers, state engines — and by configuring and maintaining my own Linux system. Alongside C++, Java and Python, I build telemetry trackers and multi-agent AI workflows.',
+    'I learn how operating systems work under the hood by building the parts most people never see — shells, process managers, state engines — and by configuring and maintaining my own Linux system. Lately that has grown into backends: a modular C++ server framework, an API over SQLite, and a Postgres rewards platform where every table sits behind row-level security.',
   location: null as string | null,
   education: {
     degree: 'B.Tech, Computer Science & Engineering',
@@ -30,20 +30,3 @@ export const profile = {
   ],
 } as const;
 
-export const disciplines = [
-  {
-    index: '01',
-    title: 'Low-level systems programming',
-    body: 'Process management, syscalls, POSIX compliance and custom C++ Linux shells.',
-  },
-  {
-    index: '02',
-    title: 'Algorithms & optimization',
-    body: 'Dynamic programming, graph theory, trees and benchmarked state management.',
-  },
-  {
-    index: '03',
-    title: 'Full-stack & AI agents',
-    body: 'Multi-agent pipeline orchestration, responsive interfaces and self-hosted services.',
-  },
-] as const;

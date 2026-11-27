@@ -12,7 +12,7 @@ export function SmoothScroll() {
 
     // Phones: the address bar showing/hiding changes the viewport height mid-scroll; don't re-lay-out every
     // pin for that. And run touch scrolling on the main thread, in step with ScrollTrigger, so a fast fling
-    // can't race past a pinned section (the ribbon interludes, the prologue) and snap back.
+    // can't race past a pinned section (the ribbon interludes) and snap back.
     ScrollTrigger.config({ ignoreMobileResize: true });
     const touchOnly = ScrollTrigger.isTouch === 1;
     let normalized = false;

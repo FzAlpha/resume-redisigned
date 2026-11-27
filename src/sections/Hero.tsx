@@ -42,7 +42,7 @@ export function Hero() {
   const meta = [
     { k: 'Role', v: profile.role },
     { k: 'Focus', v: 'C++ · Linux · Algorithms' },
-    { k: 'Status', v: quips.status },
+    { k: 'Studying', v: `B.Tech CSE · ${profile.education.graduation}` },
     { k: 'Local time', v: `${time} IST` },
   ];
 

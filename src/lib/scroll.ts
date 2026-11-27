@@ -9,7 +9,7 @@ export const setLenis = (instance: Lenis | null) => {
 };
 export const getLenis = () => lenis;
 
-// Sections carry `scroll-mt-20`, which both Lenis and scrollIntoView respect, so no extra offset here.
+// Sections carry `scroll-mt-28`, which both Lenis and scrollIntoView respect, so no extra offset here.
 export function scrollToId(id: string, { immediate = false } = {}) {
   const el = document.getElementById(id);
   if (!el) return;

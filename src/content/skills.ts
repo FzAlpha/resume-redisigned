@@ -9,6 +9,6 @@ export const skillGroups = [
   },
   {
     title: 'Architecture & AI',
-    items: ['Algorithms (DSA)', 'Multi-agent AI', 'Process daemons', 'State engines', 'REST APIs', 'Full-stack web', 'Automation', 'GDB'],
+    items: ['Algorithms (DSA)', 'Row-level security', 'Process daemons', 'State engines', 'REST APIs', 'Full-stack web', 'Automation', 'GDB'],
   },
 ] as const;

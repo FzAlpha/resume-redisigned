@@ -1,9 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 
-import { SectionHeader } from '@/components/site/SectionHeader';
 import { ContributionGrid } from '@/components/site/ContributionGrid';
 import { activity } from '@/content/profile';
-import { quips } from '@/content/quips';
 
 const difficulties = [
   { key: 'easy', label: 'Easy' },
@@ -11,23 +9,22 @@ const difficulties = [
   { key: 'hard', label: 'Hard' },
 ] as const;
 
-/** Proof of work: GitHub heatmap + LeetCode solved by difficulty (Tremor-style BarList). */
+/** The second half of the Stack chapter: GitHub heatmap + LeetCode solved by difficulty (Tremor-style BarList). */
 export function Activity() {
   const { github, leetcode } = activity;
   if (!github && !leetcode) return null;
   const max = leetcode ? Math.max(leetcode.easy, leetcode.medium, leetcode.hard) : 1;
 
   return (
-    <section id="activity" data-journey="fog" className="container-x scroll-mt-20 pb-[clamp(6rem,14vw,12rem)]">
-      <SectionHeader index="05" label="Activity" aside={`Snapshot · ${activity.fetchedAt}`} />
-      <div className="mt-[clamp(3rem,6vw,5rem)] flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <h2 data-split className="text-h1 max-w-[14ch]">
-          Proof of <em className="serif">work.</em>
+    <section id="activity" data-journey="fog" className="container-x scroll-mt-28 pb-[clamp(6rem,14vw,12rem)]">
+      <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between">
+        <h2 className="text-h2">
+          Practice, <em className="serif">in public.</em>
         </h2>
-        <p className="max-w-xs font-mono text-xs text-muted-foreground md:text-right">{quips.activity}</p>
+        <p className="text-label text-muted-foreground">Snapshot · {activity.fetchedAt}</p>
       </div>
 
-      <div data-stagger className="mt-[clamp(3rem,6vw,5rem)] grid gap-12 lg:grid-cols-12 lg:gap-6">
+      <div data-stagger className="mt-[clamp(2rem,4vw,3rem)] grid gap-12 lg:grid-cols-12 lg:gap-6">
         {github && (
           <div className="min-w-0 lg:col-span-8">
             <div className="flex items-baseline justify-between border-t pt-4">

@@ -5,7 +5,6 @@ import { gsap, motionEnabled } from '@/lib/motion';
 import { Marquee } from '@/components/interaction/Marquee';
 import { SectionHeader } from '@/components/site/SectionHeader';
 import { skillGroups } from '@/content/skills';
-import { quips } from '@/content/quips';
 
 const rowA = [...skillGroups[0].items, ...skillGroups[1].items.slice(0, 4)];
 const rowB = [...skillGroups[2].items, ...skillGroups[1].items.slice(4)];
@@ -52,14 +51,13 @@ export function Stack() {
   }, []);
 
   return (
-    <section id="stack" data-journey="fog" className="scroll-mt-20 pb-[clamp(6rem,14vw,12rem)]">
+    <section id="stack" data-journey="fog" className="scroll-mt-28 pb-[clamp(6rem,14vw,12rem)]">
       <div className="container-x">
-        <SectionHeader index="04" label="Stack" aside="Tools I reach for" />
+        <SectionHeader index="03" label="Stack" aside="Tools and activity" />
         <div className="mt-[clamp(3rem,6vw,5rem)] flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <h2 data-chars className="text-h1 max-w-[16ch]">
             Forged in <em className="serif">systems.</em>
           </h2>
-          <p className="max-w-xs font-mono text-xs text-muted-foreground md:text-right">{quips.stack}</p>
         </div>
       </div>
 

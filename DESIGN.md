@@ -15,14 +15,14 @@ Light only: there is no dark mode. The one dark surface is the inverse Contact i
 The page background changes as you scroll. Each section declares a palette (`data-journey`), and
 `src/lib/journey.ts` blends the five base colours between neighbouring sections onto `<html>` while the next
 section's top travels from 85% to 30% of the viewport. Pinned sections hold their colour for the whole pin, so a
-section can play its scroll animation *before* the colour changes (the Prologue does this). The page moves through three colours once, top to bottom: green, then lavender, then blue. Each change is preceded by a pinned ribbon interlude that draws a twisting ribbon horizontally across the screen; the colour turns only after it completes. Selected work is a gallery, not a list: an accordion of project panels on desktop (inactive panels greyed and tilted), a rotating ring of cards on phones, with the open project's details beneath. Every other token is
+section can play its scroll animation *before* the colour changes. The page moves through three colours once, top to bottom: green, then lavender, then blue. Each change is preceded by a pinned ribbon interlude that draws a twisting ribbon horizontally across the screen; the colour turns only after it completes. Selected work is a gallery, not a list: an accordion of project panels on desktop (inactive panels greyed and tilted), a rotating ring of cards on phones, with the open project's details beneath. Every other token is
 `color-mix()`ed from the five, so cards, hairlines and inputs follow automatically.
 
 | Palette | Paper / ink | Where |
 |---|---|---|
-| lichen | `#E3E8DC` / `#161B14` | Hero, Prologue; case studies |
-| lavender | `#EBE6F3` / `#1B1724` | About, Manifesto, Disciplines; case studies |
-| fog | `#DCE6F3` / `#0F1725` | Selected work, Stack, Activity, footer; case studies; the default |
+| lichen | `#E3E8DC` / `#161B14` | Hero; case studies |
+| lavender | `#EBE6F3` / `#1B1724` | Selected work, About; case studies |
+| fog | `#DCE6F3` / `#0F1725` | Stack, Activity, Contact, footer; case studies; the default |
 
 Each palette also sets `--muted-ink`, `--accent-ink` (italic serif emphasis) and `--glow` (the blurred light of the
 fixed atmosphere layer behind the page). `--signal` `#FF4F00` stays constant: focus, active, live states only.
@@ -57,7 +57,7 @@ Numbers in the UI (indices, counters, time) are always Geist Mono with tabular f
 - **Buttons:** pill (`radius: 999px`), height 40/48. Primary = ink fill. Outline = 15% ink border, 40% on hover. Magnetic on pointer devices
 - **Links:** text plus a `↗` / `→` arrow that slides 2px on hover. Underline only inside paragraphs
 - **Fields:** underline only (no box); the hairline turns signal on focus
-- **List rows** (work, disciplines): full-width, hairline top border, mono index, title, meta aligned right
+- **List rows** (project details, case-study facts): full-width, hairline top border, mono index, title, meta aligned right
 - **Glass:** reserved for the floating nav pill only
 - **Command palette (⌘K):** popover surface, mono input, grouped items with shortcuts
 

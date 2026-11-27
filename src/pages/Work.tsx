@@ -33,10 +33,12 @@ function CaseStudy({ index }: { index: number }) {
     { k: 'Year', v: project.year ?? '—' },
     {
       k: 'Source',
-      v: (
+      v: project.href ? (
         <a href={project.href} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-signal">
-          GitHub ↗
+          {project.href.includes('github.com') ? 'GitHub' : 'Live site'} ↗
         </a>
+      ) : (
+        'Private'
       ),
     },
   ];
@@ -83,11 +85,23 @@ function CaseStudy({ index }: { index: number }) {
             <p data-scrub-words className="text-statement text-pretty">
               {project.summary}
             </p>
-            <Button variant="outline" size="lg" className="mt-10" asChild>
-              <a href={project.href} target="_blank" rel="noreferrer">
-                {project.linkLabel} <ArrowUpRight />
-              </a>
-            </Button>
+            <ul data-stagger className="mt-12 space-y-4 border-t pt-6">
+              {project.highlights.map((h) => (
+                <li key={h} className="flex gap-4 text-pretty text-muted-foreground">
+                  <span aria-hidden className="mt-[0.6em] h-px w-4 shrink-0 bg-signal" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+            {project.href ? (
+              <Button variant="outline" size="lg" className="mt-10" asChild>
+                <a href={project.href} target="_blank" rel="noreferrer">
+                  {project.linkLabel} <ArrowUpRight />
+                </a>
+              </Button>
+            ) : (
+              <p className="mt-10 text-label text-muted-foreground">{project.linkLabel}</p>
+            )}
           </div>
         </div>
 

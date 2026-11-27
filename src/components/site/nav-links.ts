@@ -1,6 +1,6 @@
 export const navLinks = [
-  { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
+  { id: 'about', label: 'About' },
   { id: 'stack', label: 'Stack' },
   { id: 'contact', label: 'Contact' },
 ] as const;

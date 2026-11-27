@@ -49,10 +49,10 @@ export function Contact() {
       data-expand
       // Inverse island: a dark section on the light site. It grows from a rounded inset
       // card to full bleed as it scrolls in (data-expand).
-      className="island-dark scroll-mt-20 bg-background pt-[clamp(5rem,10vw,8rem)] pb-[clamp(4rem,10vw,8rem)] text-foreground"
+      className="island-dark scroll-mt-28 bg-background pt-[clamp(5rem,10vw,8rem)] pb-[clamp(4rem,10vw,8rem)] text-foreground"
     >
       <div className="container-x">
-      <SectionHeader index="06" label="Contact" aside={quips.contact.uptime} />
+      <SectionHeader index="04" label="Contact" aside="Email is the fastest way" />
 
       <h2 data-split className="text-display mt-[clamp(3rem,6vw,5rem)] text-[clamp(3rem,10vw,10rem)]">
         {quips.contact.heading.lead} <em className="serif">{quips.contact.heading.emphasis}</em>

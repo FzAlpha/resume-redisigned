@@ -25,11 +25,11 @@ All text lives in `src/content/`:
 
 | File | Contents |
 |---|---|
-| `profile.ts` | Name, role, tagline, statement, education, stats, disciplines |
-| `projects.ts` | Projects. `poster` is the art in the Selected work gallery (`public/images/work/*.svg`, drawn by `node scripts/make-covers.mjs`; swap in a screenshot path any time). Set `cover` to an image path (e.g. `/images/shell.png`) to replace the case-study page's typographic cover; set `year` too |
+| `profile.ts` | Name, role, tagline, statement, education, stats |
+| `projects.ts` | Projects, checked against each repo. `summary` leads, `highlights` list what's in the code on the case-study page, `href` is the repo or live site (`null` for private client work). `poster`/`cover` are images in `public/images/work/`: drawn from each repo's real contents by `node scripts/make-covers.mjs`, except `velvane.webp`, a screenshot of the live showcase |
 | `skills.ts` | Skill groups (feeds the stack list, marquee, CV and ⌘K) |
 | `contact.ts` | Email and social links |
-| `quips.ts` | The cheesy lines |
+| `quips.ts` | The few playful lines (hero greeting, contact line, footer, toasts, 404) |
 | `commands.ts` | ⌘K terminal commands and easter eggs |
 
 ## Structure
@@ -37,14 +37,14 @@ All text lives in `src/content/`:
 ```
 src/
   content/                 all copy + activity snapshot
-  sections/                home-page sections (Hero, Prologue, Interlude, About, Manifesto, Disciplines, SelectedWork, Stack, Activity, Contact)
+  sections/                home-page sections, in order: Hero, Interlude, SelectedWork, About, Interlude, Stack + Activity, Contact
   pages/                   Home, Work (/work/:slug, lazy), NotFound
   components/ui/           shadcn/ui primitives (hand-copied, styled to DESIGN.md)
   components/site/         Nav, Footer, CV sheet, ⌘K palette, mobile menu, contribution grid…
   components/motion/       Lenis, preloader, route curtain, scroll progress, page-animation hook
   components/interaction/  cursor, magnetic, marquee, tilt cover, work showcase, hero background wrapper, Lottie tick
   lib/                     motion tokens, scroll helpers, animation engine, colour journey, contexts
-scripts/                   fetch-activity.mjs, og-image.mjs
+scripts/                   fetch-activity.mjs, og-image.mjs, make-covers.mjs
 ```
 
 ### Animations
@@ -68,8 +68,7 @@ Scroll animations are declarative — add a data attribute and `src/lib/animatio
 
 The background changes colour as you scroll (`src/lib/journey.ts`). Give a section `data-journey="lichen|lavender|fog"`
 and the page blends into that palette as the section arrives; palettes live in `journeys` (light only; there is no dark mode). Every
-token is mixed from five base colours, so the whole UI follows. Pinned sections hold their colour for the whole pin: the
-**Prologue** (`sections/Prologue.tsx`) pins on the hero's green and lights up its statement word by word before the page turns lavender.
+token is mixed from five base colours, so the whole UI follows. The hero is lichen, Selected work and About are lavender, Stack, Activity and Contact are fog.
 Before each colour change a **ribbon interlude** (`sections/Interlude.tsx`) pins and draws a twisting ribbon across the full
 width as you scroll (canvas): one smooth curve with a knot looping above it, tapered ends, lit front and darker back faces, in the
 section's accent colour, with a hex counter running 0x00 → 0xFF (left to right before lavender, right to left before blue). It has no palette of its own, so the new colour only arrives once it releases. It paints incrementally into an offscreen buffer (only the slices uncovered since the last frame), and on touch-only devices `components/motion/SmoothScroll.tsx` turns on ScrollTrigger's `normalizeScroll` so a fast fling can't race past a pin and snap back.
@@ -86,13 +85,12 @@ hover a letter for its dashed outline and type metrics, drag or flick it and it 
 
 Selected work (`components/interaction/WorkShowcase.tsx`): on laptops and desktops (768px and up) React Bits' **Accordion Gallery** — hover a panel to open it, click the open one for the case study; on phones React Bits' **Circular Carousel** — swipe the ring, tap the front card. The open project's details sit underneath. Both are vendored in `src/vendor/react-bits/` and load only on the layout that uses them.
 
-Section-level effects: pinned horizontal scroll (`sections/Disciplines.tsx`), stacking cards (`sections/Stack.tsx`),
-hero exit (`sections/Hero.tsx`). Everything is skipped under `prefers-reduced-motion` — if you see no motion at all,
+Section-level effects: stacking cards (`sections/Stack.tsx`), hero exit (`sections/Hero.tsx`). Everything is skipped under `prefers-reduced-motion` — if you see no motion at all,
 check Windows Settings → Accessibility → Visual effects → **Animation effects** (off = reduced motion).
 Add `?intro` to the URL to replay the preloader.
 
 The preloader (`components/motion/Preloader.tsx`, first visit per session, home page only) tracks real loading — fonts,
-the four project covers and the page's `load` event — held to at least 1.8 s and cut off at 5 s. The name rises letter
+the project covers and the page's `load` event — held to at least 1.8 s and cut off at 5 s. The name rises letter
 by letter, a lichen → lavender → fog bar fills under it, and at 100 the bar stretches into a seam and the screen splits
 open onto the hero. An inline script in `index.html` paints the dark field (`html.pre-boot`) before any JS loads, so
 the page never flashes first; keep its check in step with `shouldPlayIntro` in `lib/intro.ts`.
@@ -107,7 +105,7 @@ the page never flashes first; keep its check in step with `shouldPlayIntro` in `
 ### Liquid glass
 
 `src/vendor/liquid-glass/` is [nordify/css-liquid-glass](https://github.com/nordify/css-liquid-glass) (MIT), vendored
-unmodified and wrapped by `components/interaction/useLiquidGlass.ts`. Used on the nav pill and the draggable hero lens.
+unmodified and wrapped by `components/interaction/useLiquidGlass.ts`. Used on the nav pill.
 Chromium refracts; Safari/Firefox get frosted glass. Never put `transform`, `opacity`, `filter`, `isolation`,
 `will-change` or `overflow:hidden` on a glass element or its ancestors.
 
@@ -127,7 +125,7 @@ The repo is ready for Vercel's Git integration — no settings to fill in:
 After that, every push to `main` deploys to production automatically, and every other branch or pull request gets its own
 preview URL. Each build also refreshes the GitHub/LeetCode numbers (`prebuild`; keeps the last snapshot if those sites are down).
 
-`vercel.json` also rewrites page URLs (e.g. `/work/log-manager`) to `index.html` for client-side routing, caches built assets
+`vercel.json` also rewrites page URLs (e.g. `/work/novashell`) to `index.html` for client-side routing, caches built assets
 for a year, and sets basic security headers. After choosing a domain, make the `og:image` URLs in `index.html` absolute.
 
 ## History

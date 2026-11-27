@@ -142,9 +142,9 @@
 }
 @utility text-label {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1.2;
-  letter-spacing: 0.14em;
+  font-size: 0.78125rem;
+  line-height: 1.25;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 @utility container-x {
