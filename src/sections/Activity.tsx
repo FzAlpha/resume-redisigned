@@ -9,7 +9,7 @@ const difficulties = [
   { key: 'hard', label: 'Hard' },
 ] as const;
 
-/** The second half of the Stack chapter: GitHub and LeetCode heatmaps + LeetCode solved by difficulty (Tremor-style BarList). */
+/** The second half of the Stack chapter: full-width GitHub and LeetCode heatmaps, with LeetCode solved by difficulty (Tremor-style BarList). */
 export function Activity() {
   const { github, leetcode } = activity;
   if (!github && !leetcode) return null;
@@ -25,9 +25,9 @@ export function Activity() {
         <p className="text-label text-muted-foreground">Snapshot · {activity.fetchedAt}</p>
       </div>
 
-      <div data-stagger className="mt-[clamp(2rem,4vw,3rem)] grid gap-12 lg:grid-cols-12 lg:gap-6">
+      <div data-stagger className="mt-[clamp(2rem,4vw,3rem)] flex flex-col gap-16">
         {github && (
-          <div className="min-w-0 lg:col-span-8">
+          <div className="min-w-0">
             <div className="flex items-baseline justify-between border-t pt-4">
               <h3 className="text-label text-muted-foreground">GitHub · last 12 months</h3>
               <a
@@ -49,8 +49,8 @@ export function Activity() {
           </div>
         )}
 
-        {leetcode?.days && (
-          <div className="min-w-0 lg:col-span-8">
+        {leetcode && (
+          <div className="min-w-0">
             <div className="flex items-baseline justify-between border-t pt-4">
               <h3 className="text-label text-muted-foreground">LeetCode · last 12 months</h3>
               <a
@@ -62,52 +62,41 @@ export function Activity() {
                 {leetcode.user} <ArrowUpRight className="size-3" />
               </a>
             </div>
-            <p className="mt-6 font-mono text-[clamp(2rem,4vw,3rem)] leading-none font-light tabular-nums">
-              <span data-count={submissions}>{submissions}</span>
-              <span className="ml-3 align-middle font-sans text-sm text-muted-foreground">
-                submissions · {leetcode.activeDays} active days · best streak {leetcode.streak}
-              </span>
-            </p>
-            <div className="mt-8">
-              <ContributionGrid days={leetcode.days} source="LeetCode" unit="submission" />
+            <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="font-mono text-[clamp(2rem,4vw,3rem)] leading-none font-light tabular-nums">
+                  <span data-count={leetcode.solved}>{leetcode.solved}</span>
+                  <span className="ml-3 align-middle font-sans text-sm text-muted-foreground">problems solved</span>
+                </p>
+                {leetcode.days && (
+                  <p className="mt-3 font-mono text-xs text-muted-foreground tabular-nums">
+                    {submissions} submissions · {leetcode.activeDays} active days · best streak {leetcode.streak}
+                  </p>
+                )}
+              </div>
+              <ul className="flex w-full flex-col gap-2 md:w-[min(28rem,45%)]" aria-label="Solved by difficulty">
+                {difficulties.map(({ key, label }) => {
+                  const n = leetcode[key];
+                  return (
+                    <li key={key} className="relative flex h-8 items-center justify-between px-3 text-sm">
+                      <span
+                        data-grow
+                        aria-hidden
+                        className={`absolute inset-y-0 left-0 rounded-sm ${key === 'hard' ? 'bg-signal/20' : 'bg-foreground/[0.07]'}`}
+                        style={{ width: `${(n / max) * 100}%` }}
+                      />
+                      <span className="relative">{label}</span>
+                      <span className="relative font-mono tabular-nums">{n}</span>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-          </div>
-        )}
-
-        {leetcode && (
-          <div className="lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1">
-            <div className="flex items-baseline justify-between border-t pt-4">
-              <h3 className="text-label text-muted-foreground">LeetCode · solved</h3>
-              <a
-                href={`https://leetcode.com/u/${leetcode.user}/`}
-                target="_blank"
-                rel="noreferrer"
-                className="-my-3 inline-flex items-center gap-1 py-3 font-mono text-xs text-muted-foreground transition-colors hover:text-signal"
-              >
-                {leetcode.user} <ArrowUpRight className="size-3" />
-              </a>
-            </div>
-            <p className="mt-6 font-mono text-[clamp(2rem,4vw,3rem)] leading-none font-light tabular-nums">
-              <span data-count={leetcode.solved}>{leetcode.solved}</span>
-              <span className="ml-3 align-middle font-sans text-sm text-muted-foreground">problems</span>
-            </p>
-            <ul className="mt-8 flex flex-col gap-3" aria-label="Solved by difficulty">
-              {difficulties.map(({ key, label }) => {
-                const n = leetcode[key];
-                return (
-                  <li key={key} className="relative flex h-9 items-center justify-between px-3 text-sm">
-                    <span
-                      data-grow
-                      aria-hidden
-                      className={`absolute inset-y-0 left-0 rounded-sm ${key === 'hard' ? 'bg-signal/20' : 'bg-foreground/[0.07]'}`}
-                      style={{ width: `${(n / max) * 100}%` }}
-                    />
-                    <span className="relative">{label}</span>
-                    <span className="relative font-mono tabular-nums">{n}</span>
-                  </li>
-                );
-              })}
-            </ul>
+            {leetcode.days && (
+              <div className="mt-8">
+                <ContributionGrid days={leetcode.days} source="LeetCode" unit="submission" />
+              </div>
+            )}
           </div>
         )}
       </div>

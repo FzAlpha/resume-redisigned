@@ -23,6 +23,19 @@ export function usePageAnimations<T extends HTMLElement>(key?: string) {
     let cleanup: (() => void) | undefined;
     let cancelled = false;
 
+    // Triggers are measured once; if the page grows or shrinks later (lazy sections, images, a hot reload),
+    // re-measure, or one-shot reveals lower down fire before they're on screen and look like they never ran.
+    let lastHeight = root.offsetHeight;
+    let timer: number | undefined;
+    const ro = new ResizeObserver(() => {
+      const h = root.offsetHeight;
+      if (Math.abs(h - lastHeight) < 2) return;
+      lastHeight = h;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+    });
+    ro.observe(root);
+
     // Split text only after the web fonts are in, or line breaks are measured wrong.
     document.fonts.ready.then(() => {
       if (cancelled) return;
@@ -35,6 +48,8 @@ export function usePageAnimations<T extends HTMLElement>(key?: string) {
 
     return () => {
       cancelled = true;
+      ro.disconnect();
+      window.clearTimeout(timer);
       cleanup?.();
     };
   }, [key]);

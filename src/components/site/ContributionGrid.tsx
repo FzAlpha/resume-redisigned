@@ -41,15 +41,26 @@ export function ContributionGrid({
 
   return (
     <div>
+      {/* Weeks stretch to fill the width; below ~14px a week the oldest weeks are clipped so the latest stay in view. */}
       <div className="flex justify-end overflow-hidden">
-        <div className="flex gap-[3px]" role="img" aria-label={`${total} ${source} ${unit}s in the last year; busiest day ${best.count} on ${fmt.format(new Date(best.date))}`}>
+        <div
+          className="grid w-full min-w-max shrink-0 gap-[clamp(3px,0.35vw,5px)]"
+          style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(11px, 1fr))` }}
+          role="img"
+          aria-label={`${total} ${source} ${unit}s in the last year; busiest day ${best.count} on ${fmt.format(new Date(best.date))}`}
+        >
           {weeks.map((week, wi) => {
             const first = week.find(Boolean);
             const showMonth = first && new Date(first.date).getUTCDate() <= 7;
             return (
-              <div key={wi} className="flex flex-col gap-[3px]">
-                <span aria-hidden className="h-4 font-mono text-[0.6rem] leading-none text-muted-foreground">
-                  {showMonth ? monthFmt.format(new Date(first!.date)) : ''}
+              <div key={wi} className="flex min-w-0 flex-col gap-[clamp(3px,0.35vw,5px)]">
+                {/* Absolutely placed so a label never widens its week. */}
+                <span aria-hidden className="relative h-4">
+                  {showMonth && (
+                    <span className="absolute top-0 left-0 font-mono text-[0.6rem] leading-none whitespace-nowrap text-muted-foreground">
+                      {monthFmt.format(new Date(first!.date))}
+                    </span>
+                  )}
                 </span>
                 {week.map((day, di) =>
                   day ? (
@@ -58,12 +69,12 @@ export function ContributionGrid({
                       onPointerEnter={() => setHover(day)}
                       onPointerLeave={() => setHover(null)}
                       className={cn(
-                        'size-[11px] rounded-[2px] transition-transform duration-150 hover:scale-150',
+                        'aspect-square w-full rounded-[3px] transition-transform duration-150 hover:scale-125',
                         levelClass[day.level] ?? levelClass[0],
                       )}
                     />
                   ) : (
-                    <span key={`pad-${di}`} className="size-[11px]" />
+                    <span key={`pad-${di}`} className="aspect-square w-full" />
                   ),
                 )}
               </div>
