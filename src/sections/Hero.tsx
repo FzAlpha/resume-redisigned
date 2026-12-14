@@ -18,14 +18,15 @@ export function Hero() {
     if (!el || !motionEnabled()) return;
     let ctx: gsap.Context | undefined;
     let cancelled = false;
-    introDone.then(() => {
+    introDone.then((played) => {
       if (cancelled) return;
       ctx = gsap.context(() => {
-        gsap
-          .timeline({ delay: 0.15 })
-          // y: 0 clears the CSS pre-state (translateY(110%)), which GSAP would otherwise keep as a px offset.
-          .fromTo('[data-hero-line]', { y: 0, yPercent: 110 }, { y: 0, yPercent: 0, duration: 1.25, ease: ease.out, stagger: 0.09 })
-          .fromTo('[data-hero-fade]', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: ease.out, stagger: 0.06 }, 0.35);
+        // y: 0 clears the CSS pre-state (translateY(110%)), which GSAP would otherwise keep as a px offset.
+        const rest = { y: 0, yPercent: 0 };
+        // After the loader the name is already on screen (the loader's sits exactly over it): no second entrance.
+        if (played) gsap.set('[data-hero-line]', rest);
+        else gsap.fromTo('[data-hero-line]', { y: 0, yPercent: 110 }, { ...rest, duration: 1.25, ease: ease.out, stagger: 0.09, delay: 0.15 });
+        gsap.fromTo('[data-hero-fade]', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: ease.out, stagger: 0.06, delay: 0.5 });
 
         // Exit: as you scroll away the name shrinks back into the page and the meta row drifts up.
         const exit = { trigger: el, start: 'top top', end: 'bottom top', scrub: 0.5 };

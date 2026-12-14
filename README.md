@@ -90,9 +90,10 @@ check Windows Settings → Accessibility → Visual effects → **Animation effe
 Add `?intro` to the URL to replay the preloader.
 
 The preloader (`components/motion/Preloader.tsx`, first visit per session, home page only) tracks real loading — fonts,
-the project covers and the page's `load` event — held to at least 1.8 s and cut off at 5 s. The name rises letter
-by letter, a lichen → lavender → fog bar fills under it, and at 100 the bar stretches into a seam and the screen splits
-open onto the hero. An inline script in `index.html` paints the dark field (`html.pre-boot`) before any JS loads, so
+the project covers and the page's `load` event — held to at least 1.7 s and cut off at 5 s. The name is the progress:
+it sits exactly where the hero's name is, and a lichen → lavender → fog wave washes through it as things load. At 100 the
+full stop lands and the dark field opens from the line under the name (the hero's own hairline), so the letters turn from
+light to ink in place. The loader's name must keep the same type and line boxes as the `h1` in `sections/Hero.tsx`. An inline script in `index.html` paints the dark field (`html.pre-boot`) before any JS loads, so
 the page never flashes first; keep its check in step with `shouldPlayIntro` in `lib/intro.ts`.
 
 ### Page transitions
